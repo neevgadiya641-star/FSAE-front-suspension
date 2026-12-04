@@ -18,7 +18,7 @@ HP = {
 HP["CP"] = HP["WC"] - np.array([0.0, 0.0, TYRE_RADIUS])
 
 
-def arm_length_yz(pt_a: np.ndarray, pt_b: np.ndarray) -> float:
+def link_length_yz(pt_a: np.ndarray, pt_b: np.ndarray) -> float:
     """Front-view (Y-Z) projected link length between two points (mm)."""
     dy = pt_b[1] - pt_a[1]
     dz = pt_b[2] - pt_a[2]
@@ -80,9 +80,9 @@ def run_checks() -> None:
     li = 0.5 * (HP["LCF"] + HP["LCR"])
     ui = 0.5 * (HP["UCF"] + HP["UCR"])
 
-    lower_len   = arm_length_yz(li, HP["LBJ"])
-    upper_len   = arm_length_yz(ui, HP["UBJ"])
-    upright_len = arm_length_yz(HP["LBJ"], HP["UBJ"])
+    lower_len   = link_length_yz(li, HP["LBJ"])
+    upper_len   = link_length_yz(ui, HP["UBJ"])
+    upright_len = link_length_yz(HP["LBJ"], HP["UBJ"])
     kpi         = kingpin_inclination_deg(HP["LBJ"], HP["UBJ"])
     caster      = caster_angle_deg(HP["LBJ"], HP["UBJ"])
     scrub       = scrub_radius_mm(HP["LBJ"], HP["UBJ"], HP["CP"])
