@@ -7,6 +7,7 @@
 - 2D front-view (`Y-Z`) kinematics only; inboard pivot axes assumed parallel to `X` (zero anti-dive).
 - No tie rod modelled (bump steer and toe change are excluded).
 - Rigid links and rigid tyre assumption.
+- Contact patch (`CP`) is rigidly attached to the upright; real tyre shoulder roll shifts the contact point laterally by ~1–2 mm per degree of camber, so track-change values are approximate.
 
 ## Run Stage 1
 ```bash
